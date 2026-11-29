@@ -1,0 +1,21 @@
+# Generated Blender files & backups (distribute packed .blend via GitHub Releases)
+*.blend
+*.blend1
+*.blend2
+
+# Generated textures, renders & animation frames
+scenes/*/textures/
+scenes/*/renders/
+output/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
