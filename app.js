@@ -1,4 +1,4 @@
-import { DioramaViewer3D, getModelsMeta } from './viewer3d.js';
+import { DioramaViewer3D, getModelsMeta } from './viewer3d.js?v=6';
 
 const REPO_URL = "https://github.com/JiaYang-BUAA/blender-code-dioramas";
 
