@@ -252,7 +252,7 @@ export class DioramaViewer3D {
       const aspect = Math.max(0.55, this.camera.aspect);
       const fitHeightDist = sphere.radius / Math.sin(fovRad / 2);
       const fitWidthDist = sphere.radius / Math.sin(Math.atan(Math.tan(fovRad / 2) * aspect));
-      const dist = Math.max(fitHeightDist, fitWidthDist) * 1.08;
+      const dist = Math.max(fitHeightDist, fitWidthDist) * 1.00;
 
       this.defaultTarget.set(0, 0, 0);
       this.defaultCamPos.copy(dir.multiplyScalar(dist));

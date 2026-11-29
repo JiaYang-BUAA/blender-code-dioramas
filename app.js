@@ -492,6 +492,7 @@ async function openLightbox(idx) {
 
   // Always default to 3D interactive mode when opening/switching
   setLightboxMode("3d");
+  lbViewer.resize();
   lbViewer.setActive(true);
   lbViewer.setAutoRotate(lbAutoRotate);
 

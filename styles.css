@@ -761,23 +761,24 @@ code {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 16px;
 }
 
 .lb-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 7, 11, 0.86);
-  backdrop-filter: blur(12px);
+  background: rgba(5, 7, 11, 0.88);
+  backdrop-filter: blur(14px);
 }
 
 .lb-dialog {
   position: relative;
   z-index: 2;
-  width: min(1040px, 100%);
-  max-height: min(88vh, 820px);
+  width: min(1420px, 96vw);
+  height: min(92vh, 960px);
+  max-height: 94vh;
   display: grid;
-  grid-template-columns: minmax(280px, 460px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 440px);
   background: #11151d;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 22px;
@@ -834,13 +835,14 @@ code {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  min-height: 540px;
+  height: 100%;
+  min-height: 600px;
 }
 
 .lb-media video {
   width: 100%;
   height: 100%;
-  max-height: min(88vh, 820px);
+  max-height: 100%;
   object-fit: contain;
   display: block;
 }
@@ -1016,7 +1018,7 @@ code {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 540px;
+  min-height: 600px;
   cursor: grab;
 }
 
@@ -1195,6 +1197,9 @@ code {
     grid-template-columns: minmax(0, 1fr) 340px;
     gap: 28px;
   }
+  .lb-dialog {
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 370px);
+  }
 }
 
 @media (max-width: 860px) {
@@ -1221,22 +1226,23 @@ code {
   }
   .lb-dialog {
     grid-template-columns: 1fr;
-    max-height: 92vh;
+    height: auto;
+    max-height: 94vh;
     overflow-y: auto;
   }
   .lb-media {
-    min-height: 360px;
-    height: 46vh;
-    max-height: 46vh;
+    min-height: 420px;
+    height: 58vh;
+    max-height: 62vh;
   }
   .lb-3d-wrap {
-    min-height: 360px;
+    min-height: 420px;
   }
   .toolbar-tip, .ctrl-hint {
     display: none;
   }
   .lb-media video {
-    max-height: 48vh;
+    max-height: 62vh;
   }
   .lb-info {
     padding: 20px;
