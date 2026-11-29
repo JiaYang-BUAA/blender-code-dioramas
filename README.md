@@ -1,5 +1,7 @@
 # Blender Code Dioramas — 16 个纯 Python 代码生成的 3D 微缩景观
 
+> **🌐 在线 360° 可拖动 3D 展厅（含 Cycles 光追烘焙 & 动图切换）：[https://jiayang-buaa.github.io/blender-code-dioramas/](https://jiayang-buaa.github.io/blender-code-dioramas/)**
+>
 > **100% Pure-Code Procedural 3D Dioramas in Blender 5.2 + Python (`bpy` / `bmesh` / Cycles / Pillow)**  
 > 零外部 3D 模型、零下载贴图、零 HDRI、零手动 GUI 捏模——从 `--factory-startup` 空白场景出发，全部几何建模、材质节点、中文招牌贴图、灯光与动态镜头均由纯 Python 脚本生成。
 
