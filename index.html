@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="16 个 100% 纯 Python 代码在 Blender 5.2 中程序化生成的可 360° 拖动交互 3D 微缩景观作品集，零外部模型，全面开源。" />
+  <meta name="theme-color" content="#0A0C10" />
+  <title>纯代码 3D 微缩世界 · 16 组可拖动交互展厅</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">CODE DIORAMAS</span>
+        <span class="brand-sub">16 组可拖动 3D 微缩展厅</span>
+      </a>
+      <nav class="topbar-actions" aria-label="主导航">
+        <a class="nav-link" href="#gallery">16 组展厅</a>
+        <a class="nav-link" href="#opensource">源码复现</a>
+        <a class="btn btn-outline btn-sm" href="https://github.com/JiaYang-BUAA/blender-code-dioramas/releases/tag/v1.0.0" target="_blank" rel="noopener">
+          下载 .blend / Live 图
+        </a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/JiaYang-BUAA/blender-code-dioramas" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub 源码
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            BLENDER 5.2 · 100% PURE PYTHON · INTERACTIVE 3D WEBGL
+          </div>
+          <h1>十六座完全由代码生长的<br /><span class="accent">可拖动 3D 微缩世界</span></h1>
+          <p class="hero-desc">
+            零外部 3D 模型、零下载贴图、零手动 GUI 捏模。右侧舞台与下方 16 组作品均支持<strong>鼠标/触屏 360° 自由拖动旋转、缩放检视</strong>，并可一键切换 Cycles 光线追踪循环动图。
+          </p>
+
+          <div class="hero-stats" role="list">
+            <div class="stat" role="listitem">
+              <span class="stat-val">16</span>
+              <span class="stat-label">组可拖动 3D 场景</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="stat-val">99</span>
+              <span class="stat-label">个纯 Python 脚本</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="stat-val">360°</span>
+              <span class="stat-label">实时 WebGL 旋转</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="stat-val">MIT</span>
+              <span class="stat-label">全套源码开源</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#gallery">浏览全部 16 组作品</a>
+            <button class="btn btn-outline" id="openRandomBtn" type="button">随机打开 3D 剧场</button>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="可拖动 3D 精选舞台">
+          <div class="stage-frame stage-3d" id="heroStageFrame">
+            <div class="canvas-mount" id="hero3dMount"></div>
+            <div class="loader-overlay" id="heroLoader">
+              <div class="spinner"></div>
+              <span id="heroLoaderText">加载 3D 模型中...</span>
+            </div>
+            <div class="stage-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="heroTag">3D 交互 · 145° 摊开立体书</span>
+            </div>
+            <button class="stage-expand-btn" id="heroExpandBtn" type="button" title="在全屏剧场中打开">
+              剧场放大 ↗
+            </button>
+            <div class="drag-hint" id="heroDragHint">按住拖动 360° 旋转 · 滚轮缩放</div>
+            <div class="stage-caption stage-caption-3d">
+              <div>
+                <div class="stage-title" id="heroTitle">摊开立体书 · 悬崖树屋与浮空图书馆</div>
+                <div class="stage-sub" id="heroSub">折纸鸟群盘旋 · 浮空书页起伏 · 萤火光点漂浮</div>
+              </div>
+              <button class="stage-reset-mini" id="heroResetBtn" type="button">复位</button>
+            </div>
+          </div>
+          <div class="stage-dots" id="heroDots" role="tablist" aria-label="切换精选 3D 模型"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-pills" id="filterBar" role="tablist" aria-label="按主题筛选">
+            <button class="pill active" data-filter="all" role="tab" aria-selected="true">全部作品 <span class="count">16</span></button>
+            <button class="pill" data-filter="structural" role="tab" aria-selected="false">创新结构 · 第三季 <span class="count">6</span></button>
+            <button class="pill" data-filter="street" role="tab" aria-selected="false">四季与街景 <span class="count">6</span></button>
+            <button class="pill" data-filter="fantasy" role="tab" aria-selected="false">奇幻与秘境 <span class="count">4</span></button>
+          </div>
+
+          <div class="toolbar-right">
+            <span class="toolbar-tip">点击任意卡片进入 360° 拖动 3D 剧场</span>
+            <button class="toggle-btn" id="motionToggleBtn" type="button" aria-pressed="true">
+              <span class="live-dot" id="motionDot" aria-hidden="true"></span>
+              <span id="motionToggleLabel">卡片动效开启</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="opensource-section" id="opensource">
+      <div class="container">
+        <div class="section-head">
+          <h2>纯代码三层管线 & 一键复现</h2>
+          <p>仓库仅 4.66 MB 纯源码，兼容 Windows / macOS / Linux，完整复现全部 16 个场景、动画与 3D 模型。</p>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="pipe-card">
+            <div class="pipe-num">01</div>
+            <h3>纯代码 3D 几何建模</h3>
+            <p>Blender 从 <code>--factory-startup</code> 空白启动，全部建筑、地形剖面、树冠、电车、飞艇与道具均由 <code>bpy</code> / <code>bmesh</code> 坐标算法构建。</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-num">02</div>
+            <h3>程序化材质与招牌贴图</h3>
+            <p>Shader 节点用代码动态连线生成冰川、水体、砖墙与发光玻璃；所有中英文招牌、海报、书页与仪表盘均由 <code>Pillow</code> 代码绘制。</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-num">03</div>
+            <h3>Draco 3D 展厅 & 实况图</h3>
+            <p>既可导出 Draco 压缩 <code>.glb</code> 在网页零外链实时 360° 拖动，也可渲染 Cycles 序列帧并封装安卓手机 Motion Photo 实况图。</p>
+          </article>
+        </div>
+
+        <div class="quickstart-box">
+          <div class="qs-head">
+            <span>Quickstart · 克隆并渲染任意场景</span>
+            <button class="copy-btn" id="copyQuickstartBtn" type="button">复制命令</button>
+          </div>
+          <pre id="quickstartCode"><code>git clone https://github.com/JiaYang-BUAA/blender-code-dioramas.git
+cd blender-code-dioramas
+pip install -r requirements.txt
+
+# 查看全部 16 个场景并构建/渲染第 01 号作品
+python run_scene.py --list
+python run_scene.py 01 --mode draft</code></pre>
+        </div>
+
+        <div class="release-banner">
+          <div>
+            <h3>不想自己渲染？直接下载打包成品</h3>
+            <p>GitHub Release v1.0.0 已附带 16 个内嵌贴图的 <code>.blend</code> 工程文件（47.5 MB）与 16 张 <code>3:4</code> 安卓实况 Live 图（53.2 MB）。</p>
+          </div>
+          <div class="release-actions">
+            <a class="btn btn-primary" href="https://github.com/JiaYang-BUAA/blender-code-dioramas/releases/tag/v1.0.0" target="_blank" rel="noopener">
+              前往 v1.0.0 Releases 下载
+            </a>
+            <a class="btn btn-outline" href="https://github.com/JiaYang-BUAA/blender-code-dioramas" target="_blank" rel="noopener">
+              浏览完整源码仓库
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built with 100% Pure Python, Blender 5.2 Cycles &amp; Three.js · MIT License</span>
+      <span>© 2026 <a href="https://github.com/JiaYang-BUAA" target="_blank" rel="noopener">JiaYang-BUAA</a></span>
+    </div>
+  </footer>
+
+  <!-- Immersive 3D + Video Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-dialog">
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭窗口">✕</button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一组作品">‹</button>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一组作品">›</button>
+
+      <div class="lb-media">
+        <div class="lb-mode-bar" role="tablist" aria-label="切换浏览模式">
+          <button class="mode-pill active" id="mode3dBtn" type="button" role="tab" aria-selected="true">3D 自由拖动</button>
+          <button class="mode-pill" id="modeVideoBtn" type="button" role="tab" aria-selected="false">光追动图</button>
+        </div>
+
+        <div class="lb-3d-wrap" id="lb3dWrap">
+          <div class="canvas-mount" id="lb3dMount"></div>
+          <div class="loader-overlay" id="lbLoader">
+            <div class="spinner"></div>
+            <span id="lbLoaderText">加载 3D 模型中...</span>
+          </div>
+          <div class="lb-3d-controls">
+            <button class="ctrl-chip active" id="lbAutoRotateBtn" type="button">自动旋转</button>
+            <button class="ctrl-chip" id="lbResetViewBtn" type="button">复位视角</button>
+            <span class="ctrl-hint">拖动旋转 · 滚轮缩放 · 右键平移</span>
+          </div>
+        </div>
+
+        <video id="lbVideo" muted loop playsinline controls hidden></video>
+      </div>
+
+      <div class="lb-info">
+        <div class="lb-meta-row">
+          <span class="lb-id" id="lbId">#01</span>
+          <span class="lb-tag" id="lbTag">145° 摊开立体书</span>
+          <span class="lb-season" id="lbSeason">第三季</span>
+        </div>
+        <h2 class="lb-title" id="lbTitle"></h2>
+        <p class="lb-en" id="lbEn"></p>
+
+        <div class="lb-section">
+          <div class="lb-label">动态细节</div>
+          <p class="lb-desc" id="lbMotion"></p>
+        </div>
+
+        <div class="lb-section">
+          <div class="lb-label">场景看点</div>
+          <p class="lb-desc" id="lbDetail"></p>
+        </div>
+
+        <div class="lb-specs">
+          <div class="lb-spec"><span>源码脚本</span><strong id="lbFiles">6 个 .py</strong></div>
+          <div class="lb-spec"><span>3D 模型体积</span><strong id="lbGlbSize">Draco GLB</strong></div>
+          <div class="lb-spec"><span>动图规格</span><strong id="lbSpec">3:4 · 30fps</strong></div>
+        </div>
+
+        <div class="lb-cmd-wrap">
+          <div class="lb-label">本地复现命令</div>
+          <div class="lb-cmd">
+            <code id="lbCmd"></code>
+            <button class="copy-btn" id="lbCopyCmd" type="button">复制</button>
+          </div>
+        </div>
+
+        <div class="lb-actions">
+          <a class="btn btn-primary" id="lbSourceLink" href="#" target="_blank" rel="noopener">查看该场景源码</a>
+          <a class="btn btn-outline" id="lbDownloadGlb" href="#" download>下载 .glb 模型</a>
+          <a class="btn btn-outline" id="lbDownloadMp4" href="#" download>下载 MP4</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
