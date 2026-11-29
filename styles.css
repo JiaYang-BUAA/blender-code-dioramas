@@ -1176,7 +1176,13 @@ code {
   background: transparent;
   padding: 0;
   color: #e6ecf5;
+  font-size: 0.78rem;
   overflow-x: auto;
+  white-space: nowrap;
+}
+
+.lb-cmd .copy-btn {
+  flex-shrink: 0;
   white-space: nowrap;
 }
 
